@@ -1,0 +1,494 @@
+<title>SahaBul Sunum Rehberi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Düzen: tek sütun okuma akışı, sabit üst menü; bölümler sunum sırasını izler */
+:root {
+  --bg: #f3f6f1;
+  --surface: #ffffff;
+  --ink: #17201a;
+  --muted: #56645a;
+  --line: #d6dfd5;
+  --pitch: #1f6b35;
+  --pitch-soft: #e1efe3;
+  --chalk: #ffffff;
+  --code-bg: #eef2ec;
+  --warn: #9a5b00;
+  --warn-soft: #fbf0dc;
+  --f-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1511; --surface: #161e18; --ink: #e4ece5; --muted: #9aab9e; --line: #2a362d;
+    --pitch: #6fcf8a; --pitch-soft: #1b2e21; --chalk: #0f1511; --code-bg: #1c261f;
+    --warn: #f0b960; --warn-soft: #2e2414; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1511; --surface: #161e18; --ink: #e4ece5; --muted: #9aab9e; --line: #2a362d;
+  --pitch: #6fcf8a; --pitch-soft: #1b2e21; --chalk: #0f1511; --code-bg: #1c261f;
+  --warn: #f0b960; --warn-soft: #2e2414; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 28px 80px; display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--f-display); letter-spacing: .01em; text-wrap: balance; margin: 0; line-height: 1.1; }
+h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); }
+h2 { font-size: 1.9rem; }
+h3 { font-size: 1.3rem; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--pitch); }
+code, .mono { font-family: var(--f-mono); font-size: .86em; }
+code { background: var(--code-bg); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 0; font: 13px/1.55 var(--f-mono); }
+.eyebrow { font: 600 12px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--pitch); }
+
+/* Başlık: saha çizgileri */
+.hero { display: grid; gap: 12px; padding-block: 8px 4px; border-bottom: 2px solid var(--pitch); position: relative; }
+.hero p { color: var(--muted); font-size: 1.05rem; }
+.score { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 6px; font-family: var(--f-display); font-size: 1.15rem; }
+.score b { color: var(--pitch); font-size: 1.5rem; margin-right: 4px; font-variant-numeric: tabular-nums; }
+
+nav.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); margin-inline: -4px; padding: 8px 4px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+nav.toc a { white-space: nowrap; text-decoration: none; color: var(--muted); font: 500 13px var(--f-body); padding: 5px 10px; border-radius: 999px; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--ink); background: var(--pitch-soft); outline: none; }
+
+section { display: grid; gap: 16px; scroll-margin-top: 60px; }
+.lead { color: var(--muted); }
+
+/* Sunum akışı: maç dakikaları */
+.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-left: 2px dashed var(--line); margin-left: 34px; }
+.flow li { position: relative; padding: 0 0 18px 22px; }
+.flow .min { position: absolute; left: -36px; top: 0; width: 66px; transform: translateX(-34px); text-align: right; font: 700 1.05rem var(--f-display); color: var(--pitch); font-variant-numeric: tabular-nums; }
+.flow li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--pitch); border: 2px solid var(--bg); }
+.flow strong { display: block; }
+.flow .say { color: var(--muted); font-size: .94rem; }
+.flow .say em { color: var(--ink); font-style: normal; }
+
+/* Tablolar */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 12px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--pitch-soft); }
+tr:last-child td { border-bottom: 0; }
+td .mono { color: var(--pitch); white-space: nowrap; }
+
+/* Kısayollar */
+.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.key { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; }
+kbd { font: 600 13px var(--f-mono); background: var(--code-bg); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px; justify-self: start; }
+.key span { color: var(--muted); font-size: 14px; }
+
+/* API kartları */
+.apis { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.api { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--pitch); border-radius: 10px; padding: 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.api dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 14px; }
+.api dt { color: var(--muted); }
+.api dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+/* Uyarı kutusu */
+.note { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 14px; }
+.note b { color: var(--warn); }
+
+/* Soru-cevap */
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.filters button { font: 500 13px var(--f-body); border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--pitch); border-color: var(--pitch); color: var(--chalk); }
+.filters button:focus-visible { outline: 2px solid var(--pitch); outline-offset: 2px; }
+.qa { display: grid; gap: 8px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+summary { cursor: pointer; padding: 12px 14px; font-weight: 600; list-style: none; display: flex; gap: 10px; align-items: baseline; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; font: 700 1.1rem var(--f-mono); color: var(--pitch); width: 1ch; flex: none; }
+details[open] summary::before { content: "−"; }
+summary:focus-visible { outline: 2px solid var(--pitch); outline-offset: -2px; border-radius: 10px; }
+.tag { margin-left: auto; flex: none; font: 600 11px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ans { padding: 0 14px 14px 38px; display: grid; gap: 10px; color: var(--ink); min-width: 0; }
+.ans p { color: var(--ink); }
+.ans .where { font-size: 13px; color: var(--muted); }
+
+.checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.checklist label { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; cursor: pointer; }
+.checklist input { margin-top: 4px; accent-color: var(--pitch); width: 16px; height: 16px; flex: none; }
+.glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.glossary div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.glossary b { font-family: var(--f-display); font-size: 1.15rem; display: block; }
+.glossary span { color: var(--muted); font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (max-width: 520px) { .flow { margin-left: 12px; } .flow .min { position: static; transform: none; display: block; text-align: left; width: auto; } }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">TBL223 · Mobil Uygulama Geliştirme · Proje sunumu</span>
+    <h1>SahaBul Sunum Rehberi</h1>
+    <p>Halı saha rezervasyon uygulaması: neyi hangi sırayla göstereceğin, kodun nerede olduğu ve hocanın sorabileceği sorulara cevaplar.</p>
+    <div class="score">
+      <span><b>13</b>ekran</span>
+      <span><b>3</b>Web API</span>
+      <span><b>1</b>sensör (GPS)</span>
+      <span><b>12+10</b>demo kayıt</span>
+      <span><b>2</b>rol</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Bölümler">
+    <a href="#akis">Sunum akışı</a>
+    <a href="#ac">Kodu açmak</a>
+    <a href="#harita">Kod haritası</a>
+    <a href="#api">API'ler</a>
+    <a href="#kalp">Kritik algoritma</a>
+    <a href="#sorular">Sorular</a>
+    <a href="#sozluk">Terimler</a>
+    <a href="#kontrol">Son kontrol</a>
+  </nav>
+
+  <!-- ============ SUNUM AKIŞI ============ -->
+  <section id="akis">
+    <span class="eyebrow">Bölüm 1</span>
+    <h2>Sunum akışı (yaklaşık 8 dakika)</h2>
+    <p class="lead">Önce uygulamayı canlı göster, sonra kodu aç. Her adımda gri yazılı cümle söyleyebileceğin hazır bir cümle.</p>
+    <ol class="flow">
+      <li><span class="min">0:00</span><strong>Konu ve amaç</strong>
+        <span class="say"><em>"SahaBul, halı saha işletmeleri için saatlik rezervasyon uygulaması. Kullanıcı saha ve gün seçiyor, 11-12, 12-13 gibi saat dilimlerini görüyor; dolu saatlere tıklanamıyor."</em></span></li>
+      <li><span class="min">0:45</span><strong>Kayıt / giriş</strong>
+        <span class="say">Giriş ekranını göster, "Şifremi unuttum"u aç. <em>"Kimlik doğrulama Firebase Authentication ile; şifreler bizim veritabanımızda hiç tutulmuyor."</em></span></li>
+      <li><span class="min">1:30</span><strong>Kullanıcı: Sahalar ekranı</strong>
+        <span class="say">Hava durumu kartını ve konum düğmesini göster. <em>"Burada iki şey var: Open-Meteo API'sinden anlık hava, GPS sensöründen en yakın saha sıralaması."</em></span></li>
+      <li><span class="min">2:30</span><strong>Saha detayı ve saat seçimi (projenin kalbi)</strong>
+        <span class="say">Umuttepe Arena → <em>Yarın</em>. Gri "DOLU" kutuya tıkla, hiçbir şey olmadığını göster. Boş saate tıkla, sepete eklensin. <em>"Her kutuda o saatin hava tahmini, tarih şeridinde resmi tatiller var; bunlar iki ayrı API."</em></span></li>
+      <li><span class="min">3:45</span><strong>Sepet ve sipariş</strong>
+        <span class="say">Toplam tutarı ve USD/EUR karşılığını göster, talep gönder. <em>"Sipariş bir Firestore transaction'ı ile yazılıyor, aynı saat iki kez satılamaz."</em></span></li>
+      <li><span class="min">4:30</span><strong>Admin paneli</strong>
+        <span class="say">Admin hesabıyla gir: talebi onayla. Sahalar'da satışa sun/kaldır anahtarını, saha düzenlemede fotoğraf ekle/değiştir/sil'i, Kullanıcılar'da dondur/sil'i göster.</span></li>
+      <li><span class="min">6:00</span><strong>Kod turu</strong>
+        <span class="say">Android Studio'ya geç. Sırayla: <code>Apis.kt</code> → <code>ExternalRepository.kt</code> → <code>Repositories.kt</code> (checkout) → <code>firestore.rules</code>.</span></li>
+      <li><span class="min">7:30</span><strong>Ek özellikler</strong>
+        <span class="say">Gerçek zamanlı doluluk, veritabanı JSON yedeği, demo veri yükleyici, admin dondurunca anında oturumdan atma.</span></li>
+    </ol>
+  </section>
+
+  <!-- ============ KODU AÇMAK ============ -->
+  <section id="ac">
+    <span class="eyebrow">Bölüm 2</span>
+    <h2>Kodu Android Studio'da açmak</h2>
+    <p class="lead">Projeyi <b>File → Open → SahaBul</b> klasörüyle aç. Sol panelde <b>Android</b> görünümünde kodlar <code>app → kotlin+java → com.halisaha.app</code> altında. <code>firestore.rules</code> ve <code>README.md</code> için paneli <b>Project</b> görünümüne al.</p>
+    <div class="keys">
+      <div class="key"><kbd>Ctrl + Shift + N</kbd><span>Dosya adıyla aç. <code>Apis</code> yaz, Enter.</span></div>
+      <div class="key"><kbd>Ctrl + G</kbd><span>Satıra git. <code>25</code> yaz, Enter.</span></div>
+      <div class="key"><kbd>Ctrl + tıklama</kbd><span>Fonksiyonun tanımına atla. "Bu veri nereden geliyor?" sorusunun canlı cevabı.</span></div>
+      <div class="key"><kbd>Alt + F7</kbd><span>Bir fonksiyonun kullanıldığı tüm yerler.</span></div>
+      <div class="key"><kbd>Ctrl + Shift + F</kbd><span>Tüm projede metin ara, örneğin <code>open-meteo</code>.</span></div>
+      <div class="key"><kbd>Ctrl + Alt + ←</kbd><span>Bir önceki baktığın yere dön.</span></div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Klasör</th><th>İçinde ne var</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">data/model/Models.kt</td><td>Veri sınıfları: AppUser, Pitch, CartItem, Order, SlotLock</td></tr>
+        <tr><td class="mono">data/remote/Apis.kt</td><td>3 Web API tanımı ve Retrofit istemcisi</td></tr>
+        <tr><td class="mono">data/repository/</td><td>Firebase ve API çağrıları (iş mantığı burada)</td></tr>
+        <tr><td class="mono">ui/auth, ui/user, ui/admin, ui/profile</td><td>Ekranlar ve her ekranın ViewModel'i</td></tr>
+        <tr><td class="mono">ui/navigation/AppNavHost.kt</td><td>Ekranlar arası geçiş ve role göre alt menü</td></tr>
+        <tr><td class="mono">util/Utils.kt</td><td>GPS, tarih, para, fotoğraf sıkıştırma, hata mesajları</td></tr>
+        <tr><td class="mono">firestore.rules (kök)</td><td>Sunucu tarafı güvenlik kuralları</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ============ KOD HARİTASI ============ -->
+  <section id="harita">
+    <span class="eyebrow">Bölüm 3</span>
+    <h2>İster → kod haritası</h2>
+    <p class="lead">Hoca "şu ister nerede?" derse bu tablodan dosya ve satıra git (<kbd>Ctrl+Shift+N</kbd> ile dosya, <kbd>Ctrl+G</kbd> ile satır).</p>
+    <div class="tbl"><table>
+      <thead><tr><th>İster</th><th>Dosya : satır</th><th>Ne yapıyor</th></tr></thead>
+      <tbody>
+        <tr><td>Kayıt</td><td class="mono">AuthRepository.kt:31</td><td>Auth hesabı açar, <code>users/{uid}</code> belgesini "user" rolüyle yazar</td></tr>
+        <tr><td>Giriş</td><td class="mono">AuthRepository.kt:46</td><td>Giriş + silinmiş / dondurulmuş / pasif kontrolü (<code>:58</code>)</td></tr>
+        <tr><td>Şifre sıfırlama</td><td class="mono">AuthRepository.kt:91</td><td><code>sendPasswordResetEmail</code>, e-postaya güvenli bağlantı</td></tr>
+        <tr><td>Şifre değiştirme</td><td class="mono">AuthRepository.kt:106</td><td>Önce mevcut şifreyle yeniden doğrulama, sonra güncelleme</td></tr>
+        <tr><td>E-posta değiştirme</td><td class="mono">AuthRepository.kt:115</td><td><code>verifyBeforeUpdateEmail</code>: yeni adres doğrulanınca değişir</td></tr>
+        <tr><td>Ad-soyad güncelleme</td><td class="mono">AuthRepository.kt:120</td><td>users belgesinde fullName, phone</td></tr>
+        <tr><td>Üyeliği pasifleştirme</td><td class="mono">AuthRepository.kt:126</td><td><code>active=false</code> + çıkış; tekrar girişte aktifleştirme sorulur</td></tr>
+        <tr><td>Rol tabanlı erişim</td><td class="mono">AppNavHost.kt:84</td><td>Admin → Rezervasyonlar, User → Sahalar; menüler <code>:69</code>, <code>:76</code></td></tr>
+        <tr><td>Ürün ekle / güncelle</td><td class="mono">Repositories.kt:80</td><td>Saha kaydet (id boşsa ekler, doluysa günceller)</td></tr>
+        <tr><td>Ürün sil</td><td class="mono">Repositories.kt:102</td><td>Saha belgesini siler</td></tr>
+        <tr><td>Fotoğraf ekle / değiştir / sil</td><td class="mono">AdminPitchScreens.kt:195</td><td><code>putPhoto</code> (ekle/değiştir), <code>removePhoto</code> <code>:206</code>; sıkıştırma <code>Utils.kt:100</code></td></tr>
+        <tr><td>Satışa sun / kaldır (stok kontrolü)</td><td class="mono">Repositories.kt:74</td><td><code>checkSellable</code>: stok (açık saat) 0 veya fiyat 0 ise engeller</td></tr>
+        <tr><td>Kullanıcıları görüntüle / güncelle</td><td class="mono">Repositories.kt:29</td><td><code>UserRepository.update</code></td></tr>
+        <tr><td>Kullanıcı dondur</td><td class="mono">Repositories.kt:36</td><td><code>frozen=true</code>; oturum anında kapanır (<code>SessionViewModel.kt:28</code>)</td></tr>
+        <tr><td>Kullanıcı sil</td><td class="mono">Repositories.kt:45</td><td>Profil + sepet silinir (batch)</td></tr>
+        <tr><td>Siparişleri görüntüle / onayla</td><td class="mono">Repositories.kt:148, :213</td><td>Tüm siparişler canlı; <code>approve</code>, <code>reject</code> <code>:220</code></td></tr>
+        <tr><td>Sepete ekle / çıkar</td><td class="mono">PitchDetailScreen.kt:131</td><td><code>toggleSlot</code>: boşsa ekler, sepetteyse çıkarır</td></tr>
+        <tr><td>Sepet toplamı</td><td class="mono">CartAndOrdersScreens.kt</td><td><code>CartSummary</code>: toplam TL + döviz karşılığı</td></tr>
+        <tr><td>Sipariş verme</td><td class="mono">Repositories.kt:164</td><td><code>checkout</code>: transaction <code>:176</code></td></tr>
+        <tr><td>Dolu saat tıklanamaz</td><td class="mono">PitchDetailScreen.kt:309</td><td><code>enabled = state == AVAILABLE || IN_CART</code></td></tr>
+        <tr><td>NoSQL veritabanı</td><td class="mono">Firestore.kt:14</td><td>Koleksiyon referansları + canlı dinleyici (<code>asFlow</code>)</td></tr>
+        <tr><td>Veritabanı yedeği</td><td class="mono">AdminToolsRepository.kt:25</td><td>Tüm koleksiyonlar JSON'a (Profil → Yedek Al)</td></tr>
+        <tr><td>10'ar kayıt</td><td class="mono">AdminToolsRepository.kt:82</td><td>12 saha, 10 kullanıcı, örnek siparişler</td></tr>
+        <tr><td>Sensör (GPS)</td><td class="mono">Utils.kt:129</td><td><code>LocationHelper</code>; mesafe <code>:146</code></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ============ API ============ -->
+  <section id="api">
+    <span class="eyebrow">Bölüm 4</span>
+    <h2>Web API'ler: nereden, nasıl, nerede</h2>
+    <p class="lead">İsterde en az 2 API, en az 2 farklı ekranda istendi. Projede 3 API, 3 farklı ekranda (Sahalar, Saha Detayı, Sepet) var. Üçü de ücretsiz, açık ve API anahtarı istemiyor; bu yüzden projede gizli bir anahtar yok.</p>
+    <div class="apis">
+      <article class="api">
+        <h3>Open-Meteo</h3>
+        <dl>
+          <dt>Verdiği</dt><dd>Anlık ve saatlik hava durumu</dd>
+          <dt>Site</dt><dd>open-meteo.com</dd>
+          <dt>Adres</dt><dd><code>api.open-meteo.com/v1/forecast</code></dd>
+          <dt>Tanım</dt><dd><code>Apis.kt:25</code></dd>
+          <dt>Çağrı</dt><dd><code>ExternalRepository.kt:16, :30</code></dd>
+          <dt>Ekran</dt><dd>Sahalar (<code>HomeScreen.kt:73</code>), Saha Detayı (<code>PitchDetailScreen.kt:112</code>)</dd>
+        </dl>
+      </article>
+      <article class="api">
+        <h3>Frankfurter</h3>
+        <dl>
+          <dt>Verdiği</dt><dd>TRY → USD / EUR kuru (Avrupa Merkez Bankası verisi)</dd>
+          <dt>Site</dt><dd>frankfurter.app</dd>
+          <dt>Adres</dt><dd><code>api.frankfurter.app/latest</code></dd>
+          <dt>Tanım</dt><dd><code>Apis.kt:63</code></dd>
+          <dt>Çağrı</dt><dd><code>ExternalRepository.kt:51</code></dd>
+          <dt>Ekran</dt><dd>Sepet (<code>CartAndOrdersScreens.kt:58</code>)</dd>
+        </dl>
+      </article>
+      <article class="api">
+        <h3>Nager.Date</h3>
+        <dl>
+          <dt>Verdiği</dt><dd>Türkiye resmi tatil günleri</dd>
+          <dt>Site</dt><dd>date.nager.at</dd>
+          <dt>Adres</dt><dd><code>date.nager.at/api/v3/PublicHolidays/2026/TR</code></dd>
+          <dt>Tanım</dt><dd><code>Apis.kt:79</code></dd>
+          <dt>Çağrı</dt><dd><code>ExternalRepository.kt:36</code></dd>
+          <dt>Ekran</dt><dd>Saha Detayı tarih şeridi (<code>PitchDetailScreen.kt:91</code>)</dd>
+        </dl>
+      </article>
+    </div>
+    <h3>Bir API çağrısı baştan sona (hava durumu örneği)</h3>
+    <pre>// 1) Apis.kt — uç noktayı tanımla
+@GET("v1/forecast")
+suspend fun hourly(@Query("latitude") latitude: Double, ... ): HourlyWeatherResponse
+
+// 2) Apis.kt:109 — Retrofit istemcisini kur
+val weather = retrofit("https://api.open-meteo.com/").create(WeatherApi::class.java)
+
+// 3) ExternalRepository.kt:16 — çağır, JSON'u "saat → hava" haritasına çevir
+val block = ApiClient.weather.hourly(lat, lon, date, date).hourly
+
+// 4) PitchDetailScreen.kt:112 — ViewModel'de çağır, ekran kendini günceller
+weather = runCatching { ExternalRepository.hourlyWeather(...) }.getOrDefault(emptyMap())</pre>
+    <p class="note"><b>Canlı göstermek için:</b> tarayıcıda <code>https://date.nager.at/api/v3/PublicHolidays/2026/TR</code> adresini aç. Gelen JSON'u gösterip "uygulama bu cevabı Gson ile <code>HolidayDto</code> sınıfına çeviriyor" de.</p>
+  </section>
+
+  <!-- ============ KRİTİK ALGORİTMA ============ -->
+  <section id="kalp">
+    <span class="eyebrow">Bölüm 5</span>
+    <h2>Projenin kalbi: dolu saat ve çifte rezervasyon</h2>
+    <p class="lead">En çok soru buradan gelir. Üç katman var: ekran tıklamayı engelliyor, transaction çakışmayı engelliyor, güvenlik kuralı üzerine yazmayı engelliyor.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Katman</th><th>Yer</th><th>Nasıl</th></tr></thead>
+      <tbody>
+        <tr><td>1. Ekran</td><td class="mono">PitchDetailScreen.kt:120, :309</td><td><code>slotState</code> her saate DOLU / GEÇTİ / SEPETTE / BOŞ der; DOLU ve GEÇTİ'de <code>enabled=false</code>, tıklanamaz.</td></tr>
+        <tr><td>2. Canlı veri</td><td class="mono">Repositories.kt:138</td><td><code>slots</code> koleksiyonu canlı dinleniyor; başkası saat alınca ekran anında "DOLU" olur.</td></tr>
+        <tr><td>3. Transaction</td><td class="mono">Repositories.kt:176</td><td>Önce tüm saat kilitleri okunur; biri varsa hiçbir şey yazılmaz. Hepsi boşsa kilit + sipariş birlikte yazılır.</td></tr>
+        <tr><td>4. Güvenlik kuralı</td><td class="mono">firestore.rules</td><td><code>slots</code> için <code>allow update: if false</code>; var olan bir kilidin üzerine yazılamaz.</td></tr>
+      </tbody>
+    </table></div>
+    <pre>// Models.kt:65 — her saatin sabit, benzersiz anahtarı
+fun slotKey(pitchId: String, date: String, hour: Int) = "${pitchId}_${date}_$hour"
+// örnek: seed_pitch_01_2026-11-25_19  →  Umuttepe Arena, 25 Kasım, 19:00-20:00
+
+// Repositories.kt:176 — transaction'ın özü
+val conflicts = items.filter { tx.get(Fs.slots.document(it.key)).exists() }  // OKU
+if (conflicts.isNotEmpty()) return@Function CheckoutResult.Conflict(conflicts) // dolu varsa dur
+items.forEach { tx.set(Fs.slots.document(it.key), SlotLock(...)) }             // YAZ
+tx.set(orderRef, Order(... status = PENDING ...))</pre>
+    <p class="note"><b>Tek cümlelik cevap:</b> "Her saat diliminin veritabanında sabit kimlikli bir kilit belgesi var. Sipariş verirken transaction önce bu kilitleri okuyor; biri bile varsa hiçbir şey yazmıyor. İki kişi aynı anda denerse Firestore birini yeniden çalıştırıyor ve o kilidi görüp duruyor."</p>
+  </section>
+
+  <!-- ============ SORULAR ============ -->
+  <section id="sorular">
+    <span class="eyebrow">Bölüm 6</span>
+    <h2>Hocanın sorabileceği sorular</h2>
+    <div class="filters" role="group" aria-label="Soru kategorisi">
+      <button type="button" id="f-all" data-f="all" aria-pressed="true">Tümü</button>
+      <button type="button" id="f-api" data-f="api" aria-pressed="false">API</button>
+      <button type="button" id="f-db" data-f="db" aria-pressed="false">Veritabanı</button>
+      <button type="button" id="f-auth" data-f="auth" aria-pressed="false">Kullanıcı & rol</button>
+      <button type="button" id="f-arch" data-f="arch" aria-pressed="false">Mimari & Kotlin</button>
+      <button type="button" id="f-gen" data-f="gen" aria-pressed="false">Genel</button>
+    </div>
+    <div class="qa" id="qa">
+
+      <details data-c="api"><summary>API'leri nereden aldın?<span class="tag">API</span></summary><div class="ans">
+        <p>Üçü de herkese açık, ücretsiz servisler: Open-Meteo (hava), Frankfurter (döviz, Avrupa Merkez Bankası verisi), Nager.Date (resmi tatiller). Belgelerini kendi sitelerinden okudum, API anahtarı istemedikleri için kayıt gerekmedi.</p>
+        <p class="where">Göster: <code>Apis.kt:109-111</code> (üç adres)</p></div></details>
+
+      <details data-c="api"><summary>Retrofit ne işe yarıyor?<span class="tag">API</span></summary><div class="ans">
+        <p>HTTP isteğini bir Kotlin arayüzü gibi yazmamı sağlıyor. <code>@GET</code> adresi, <code>@Query</code> parametreleri belirliyor. Gelen JSON'u Gson dönüştürücüsü otomatik olarak Kotlin veri sınıfına çeviriyor.</p>
+        <p class="where">Göster: <code>Apis.kt:25</code> ve <code>Apis.kt:90</code></p></div></details>
+
+      <details data-c="api"><summary>İnternet yoksa ya da API cevap vermezse ne olur?<span class="tag">API</span></summary><div class="ans">
+        <p>Uygulama çökmez. Çağrılar <code>runCatching</code> içinde; hata olursa o bilgi boş kalır ("Döviz kuru alınamadı" gibi). İstek zaman aşımı 15 saniye.</p>
+        <p class="where">Göster: <code>PitchDetailScreen.kt:112</code>, <code>Apis.kt:90</code></p></div></details>
+
+      <details data-c="api"><summary>API çağrısı ekranı neden dondurmuyor?<span class="tag">API</span></summary><div class="ans">
+        <p>Fonksiyonlar <code>suspend</code>; ViewModel içinde <code>viewModelScope.launch</code> ile coroutine olarak çalışıyor. Ağ işlemi arka planda sürerken arayüz akmaya devam ediyor.</p></div></details>
+
+      <details data-c="api"><summary>İki API'yi iki farklı ekranda kullandın mı?<span class="tag">API</span></summary><div class="ans">
+        <p>Evet, üç ekranda: Sahalar (anlık hava), Saha Detayı (saatlik hava + resmi tatiller), Sepet (döviz).</p></div></details>
+
+      <details data-c="db"><summary>Neden Firestore? Veritabanı yapın nasıl?<span class="tag">Veritabanı</span></summary><div class="ans">
+        <p>İster NoSQL istiyordu. Firestore gerçek zamanlı dinleme (snapshot listener) ve transaction desteklediği için seçtim. Koleksiyonlar: <code>users</code> (altında <code>cart</code>), <code>pitches</code>, <code>orders</code>, <code>slots</code>.</p>
+        <p class="where">Göster: <code>Firestore.kt:14</code>, ERD: <code>README.md</code> Bölüm 4</p></div></details>
+
+      <details data-c="db"><summary>CRUD işlemlerini göster.<span class="tag">Veritabanı</span></summary><div class="ans">
+        <p>Saha üzerinden: ekleme/güncelleme <code>Repositories.kt:80</code>, okuma <code>observeActive</code> <code>:65</code>, silme <code>:102</code>. Kullanıcı: güncelleme <code>:29</code>, silme <code>:45</code>. Sepet: ekle/çıkar <code>CartRepository</code>.</p></div></details>
+
+      <details data-c="db"><summary>Aynı saati iki kişi aynı anda alırsa?<span class="tag">Veritabanı</span></summary><div class="ans">
+        <p>Alamaz. Transaction kilit belgelerini önce okuyor; biri varsa hiçbir şey yazmıyor. Eşzamanlı denemede Firestore transaction'lardan birini yeniden çalıştırıyor, o da kilidi görüp duruyor. Kullanıcıya "bu saat az önce alındı" uyarısı çıkıyor ve saat sepetinden çıkarılıyor.</p>
+        <p class="where">Göster: <code>Repositories.kt:164-208</code></p></div></details>
+
+      <details data-c="db"><summary>Transaction nedir?<span class="tag">Veritabanı</span></summary><div class="ans">
+        <p>"Ya hep ya hiç" çalışan işlem grubu. İçindeki okuma ve yazmalar tek bir bütün gibi uygulanır; arada veri değişirse işlem baştan tekrarlanır. Benim örneğimde saat kilitleri, sipariş ve sepet temizliği tek seferde yazılıyor.</p></div></details>
+
+      <details data-c="db"><summary>Veritabanı yedeğini nasıl aldın?<span class="tag">Veritabanı</span></summary><div class="ans">
+        <p>Firestore'un resmi dışa aktarımı ücretli plan istiyor. Bu yüzden admin paneline yedek butonu ekledim: tüm koleksiyonları belge kimlikleriyle JSON dosyasına yazıyor, dosyayı nereye kaydedeceğini kullanıcı seçiyor.</p>
+        <p class="where">Göster: <code>AdminToolsRepository.kt:25</code>, <code>ProfileScreen.kt:100</code></p></div></details>
+
+      <details data-c="db"><summary>Fotoğrafları nerede tutuyorsun?<span class="tag">Veritabanı</span></summary><div class="ans">
+        <p>Firebase Storage artık ücretli plan istediği için fotoğrafı 800 piksele küçültüp JPEG olarak sıkıştırıyorum, Base64 metnine çevirip saha belgesinde saklıyorum. Belge 1 MB sınırını aşmasın diye en fazla 5 fotoğraf ve toplam boyut kontrolü var.</p>
+        <p class="where">Göster: <code>Utils.kt:100</code>, <code>Repositories.kt:80</code></p></div></details>
+
+      <details data-c="db"><summary>"Stok kontrolü" sende ne demek?<span class="tag">Veritabanı</span></summary><div class="ans">
+        <p>Ürünüm halı saha, stoğu da sahanın günlük satılabilir saat sayısı (kapanış − açılış). Stok 0 ya da fiyat 0 ise saha satışa sunulamıyor. İsterdeki "adet" alanını sahanın oyuncu kapasitesi olarak kullandım.</p>
+        <p class="where">Göster: <code>Repositories.kt:74</code>, <code>Models.kt:40</code></p></div></details>
+
+      <details data-c="auth"><summary>Rol tabanlı erişimi nasıl yaptın?<span class="tag">Kullanıcı & rol</span></summary><div class="ans">
+        <p>İki katman. Arayüzde: girişte <code>role</code> alanına bakıp admin ise yönetim menüsü, user ise kullanıcı menüsü açılıyor. Sunucuda: Firestore güvenlik kuralları <code>isAdmin()</code> ile kontrol ediyor; normal kullanıcı uygulamayı atlatsa bile saha ekleyemez, sipariş onaylayamaz.</p>
+        <p class="where">Göster: <code>AppNavHost.kt:84</code> ve <code>firestore.rules</code></p></div></details>
+
+      <details data-c="auth"><summary>Kullanıcı kendini admin yapabilir mi?<span class="tag">Kullanıcı & rol</span></summary><div class="ans">
+        <p>Hayır. Kural, kayıtta rolün "user" olmasını ve kullanıcının kendi rolünü değiştirememesini zorunlu kılıyor. İlk admini Firebase Console'dan elle atadım; sonraki adminleri admin panelinden atayabiliyorum.</p></div></details>
+
+      <details data-c="auth"><summary>Şifre sıfırlama güvenli mi?<span class="tag">Kullanıcı & rol</span></summary><div class="ans">
+        <p>Evet. Firebase kullanıcının e-postasına tek kullanımlık bir bağlantı gönderiyor; şifre o bağlantıdan değişiyor. Uygulama içinde şifre değiştirirken de önce mevcut şifreyle yeniden doğrulama yapılıyor.</p>
+        <p class="where">Göster: <code>AuthRepository.kt:91</code>, <code>:106</code></p></div></details>
+
+      <details data-c="auth"><summary>Pasifleştirme ile dondurma farkı ne?<span class="tag">Kullanıcı & rol</span></summary><div class="ans">
+        <p>Pasifleştirmeyi kullanıcı kendisi yapar (<code>active=false</code>); tekrar giriş yapınca "yeniden aktifleştir?" sorulur. Dondurmayı admin yapar (<code>frozen=true</code>); kullanıcı açık olsa bile anında oturumdan atılır ve giremez.</p>
+        <p class="where">Göster: <code>AuthRepository.kt:126</code>, <code>SessionViewModel.kt:28</code></p></div></details>
+
+      <details data-c="auth"><summary>Admin kullanıcı silince Auth kaydı da siliniyor mu?<span class="tag">Kullanıcı & rol</span></summary><div class="ans">
+        <p>Hayır, bunu dürüstçe söyle: Auth kaydını yalnızca sunucu tarafı (Admin SDK) silebilir. Uygulama profil belgesini ve sepeti siliyor; profili olmayan biri giriş yapmaya çalışınca uygulama onu durdurup "hesap silinmiş" diyor. Geliştirme olarak Cloud Functions ile tam silme eklenebilir.</p>
+        <p class="where">Göster: <code>Repositories.kt:45</code>, <code>AuthRepository.kt:58</code></p></div></details>
+
+      <details data-c="arch"><summary>Mimarin ne? MVVM nedir?<span class="tag">Mimari & Kotlin</span></summary><div class="ans">
+        <p>Model–View–ViewModel. View (Compose ekranı) sadece çizer ve kullanıcı olayını ViewModel'e iletir. ViewModel ekranın durumunu tutar, Repository'yi çağırır. Repository Firebase ve API ile konuşur. Ekran döndürülünce ViewModel yaşamaya devam ettiği için veri kaybolmaz.</p>
+        <p class="where">Örnek zincir: <code>PitchDetailScreen</code> → <code>PitchDetailViewModel</code> → <code>ReservationRepository</code></p></div></details>
+
+      <details data-c="arch"><summary>Neden Jetpack Compose, XML değil?<span class="tag">Mimari & Kotlin</span></summary><div class="ans">
+        <p>Google'ın güncel önerisi. Arayüzü Kotlin koduyla yazıyorum, durum değişince ekran kendini otomatik yeniden çiziyor. Örneğin saat kutusunun rengi ve tıklanabilirliği doğrudan <code>SlotState</code>'ten geliyor.</p></div></details>
+
+      <details data-c="arch"><summary>Flow / StateFlow ne işe yarıyor?<span class="tag">Mimari & Kotlin</span></summary><div class="ans">
+        <p>Firestore'un canlı dinleyicisini <code>callbackFlow</code> ile Flow'a çevirdim. Veritabanı değişince Flow yeni değer yayıyor, <code>StateFlow</code> son değeri tutuyor, ekran <code>collectAsStateWithLifecycle</code> ile onu izleyip yeniden çiziliyor.</p>
+        <p class="where">Göster: <code>Firestore.kt</code> içindeki <code>asFlow</code></p></div></details>
+
+      <details data-c="arch"><summary>Ekranlar arası geçiş nasıl?<span class="tag">Mimari & Kotlin</span></summary><div class="ans">
+        <p>Tek Activity var; Navigation Compose ile her ekran bir rota (<code>"pitch/{pitchId}"</code> gibi). Alt menü giriş yapanın rolüne göre değişiyor.</p>
+        <p class="where">Göster: <code>AppNavHost.kt:41</code> (rotalar), <code>:140</code> sonrası (ekranlar)</p></div></details>
+
+      <details data-c="arch"><summary>GPS'i nasıl kullandın, izni nasıl aldın?<span class="tag">Mimari & Kotlin</span></summary><div class="ans">
+        <p>Manifest'te konum izinleri tanımlı. Çalışma anında izin penceresini açıyorum; izin verilirse Fused Location ile konumu alıp her sahaya mesafeyi hesaplıyorum ve en yakından sıralıyorum. İzin yoksa liste alfabetik kalıyor.</p>
+        <p class="where">Göster: <code>HomeScreen.kt:100</code>, <code>Utils.kt:129</code>, <code>:146</code></p></div></details>
+
+      <details data-c="arch"><summary>Geçmiş saatler nasıl kapanıyor?<span class="tag">Mimari & Kotlin</span></summary><div class="ans">
+        <p>Türkiye saatine göre, seçilen gün bugünden önceyse ya da bugün ve saat başlamışsa o dilim "Geçti" oluyor ve tıklanamıyor. Sipariş anında da bir kez daha kontrol ediliyor.</p>
+        <p class="where">Göster: <code>Utils.kt:88</code></p></div></details>
+
+      <details data-c="gen"><summary>Kaç ekran var, say.<span class="tag">Genel</span></summary><div class="ans">
+        <p>13: Splash, Giriş, Kayıt, Şifremi Unuttum, Sahalar, Saha Detayı, Sepet, Rezervasyonlarım, Profil; admin tarafında Rezervasyon Yönetimi, Saha Yönetimi, Saha Ekle/Düzenle, Kullanıcı Yönetimi.</p></div></details>
+
+      <details data-c="gen"><summary>Ek (yenilikçi) özelliklerin neler?<span class="tag">Genel</span></summary><div class="ans">
+        <p>Gerçek zamanlı doluluk; her saat diliminde hava tahmini; tarih şeridinde resmi tatiller; GPS ile en yakın saha ve yol tarifi; çifte rezervasyonu engelleyen transaction; admin dondurunca anında oturumdan atma; JSON veritabanı yedeği; tek tıkla demo veri yükleme.</p></div></details>
+
+      <details data-c="gen"><summary>Play Store'a hazır mı?<span class="tag">Genel</span></summary><div class="ans">
+        <p>Release derlemesinde R8 ile kod küçültme ve gizleme açık, hedef SDK güncel, uyarlanabilir ikon var. İmzalı AAB, Android Studio'da Build → Generate Signed App Bundle ile üretiliyor; anahtar dosyası .gitignore'da, GitHub'a yüklenmiyor.</p>
+        <p class="where">Göster: <code>app/build.gradle.kts</code> (release bloğu)</p></div></details>
+
+      <details data-c="gen"><summary>Bu satır ne işe yarıyor? (rastgele satır sorusu)<span class="tag">Genel</span></summary><div class="ans">
+        <p>Koddaki Türkçe yorumlar her bölümün ne yaptığını anlatıyor; önce üstündeki yoruma bak. Bilmediğin bir fonksiyonda <kbd>Ctrl</kbd>+tıkla tanımına git, ne döndürdüğünü oradan oku. "Bunu şu ister için yazdım" diyerek cevabı isterle bağla.</p></div></details>
+    </div>
+  </section>
+
+  <!-- ============ SÖZLÜK ============ -->
+  <section id="sozluk">
+    <span class="eyebrow">Bölüm 7</span>
+    <h2>Bilmen gereken terimler</h2>
+    <div class="glossary">
+      <div><b>Kotlin</b><span>Android'in resmi dili; projenin tamamı Kotlin.</span></div>
+      <div><b>Jetpack Compose</b><span>Arayüzü kodla yazma yöntemi; durum değişince ekran kendini yeniler.</span></div>
+      <div><b>ViewModel</b><span>Ekranın verisini tutar, ekran döndürülünce kaybolmaz.</span></div>
+      <div><b>Repository</b><span>Veriye erişen katman; ekran Firebase'i doğrudan bilmez.</span></div>
+      <div><b>Coroutine / suspend</b><span>Uzun işlemleri arka planda, kodu bekletmeden çalıştırma.</span></div>
+      <div><b>Flow / StateFlow</b><span>Zamanla değişen veri akışı; ekran bunu izler.</span></div>
+      <div><b>Firestore</b><span>Google'ın NoSQL belge veritabanı; koleksiyon → belge → alan.</span></div>
+      <div><b>Snapshot listener</b><span>Veritabanında değişiklik olunca anında haber veren dinleyici.</span></div>
+      <div><b>Transaction</b><span>Ya hep ya hiç çalışan işlem grubu.</span></div>
+      <div><b>Security Rules</b><span>Sunucuda kimin neyi okuyup yazabileceğini belirleyen kurallar.</span></div>
+      <div><b>Retrofit + Gson</b><span>HTTP isteği atar; JSON'u Kotlin sınıfına çevirir.</span></div>
+      <div><b>Base64</b><span>Resmi metne çevirme; fotoğraflar böyle saklanıyor.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ KONTROL LİSTESİ ============ -->
+  <section id="kontrol">
+    <span class="eyebrow">Bölüm 8</span>
+    <h2>Sunumdan önce son kontrol</h2>
+    <ul class="checklist">
+      <li><label><input type="checkbox" id="c1"> Bilgisayarın internete bağlı (API'ler ve Firebase internet ister).</label></li>
+      <li><label><input type="checkbox" id="c2"> Android Studio'da proje açık, Gradle senkronizasyonu bitmiş.</label></li>
+      <li><label><input type="checkbox" id="c3"> Emülatör açık ve uygulama ▶ Run ile kurulu.</label></li>
+      <li><label><input type="checkbox" id="c4"> Demo veriler yüklü (Admin → Profil → Demo Verilerini Yükle).</label></li>
+      <li><label><input type="checkbox" id="c5"> Admin ve demo kullanıcı (demo01@sahabul-demo.com / Demo1234) şifreleri elinde.</label></li>
+      <li><label><input type="checkbox" id="c6"> Umuttepe Arena'da yarın için gri "DOLU" kutular görünüyor.</label></li>
+      <li><label><input type="checkbox" id="c7"> Bu dosyalar sekmelerde açık: Apis.kt, ExternalRepository.kt, Repositories.kt, PitchDetailScreen.kt, firestore.rules.</label></li>
+      <li><label><input type="checkbox" id="c8"> Veritabanı yedeği alındı ve teslim klasörüne kondu.</label></li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.filters button');
+  var items = document.querySelectorAll('#qa details');
+  function apply(f) {
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === f)); });
+    items.forEach(function (d) { d.hidden = !(f === 'all' || d.dataset.c === f); });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.f); }); });
+
+  // Kontrol listesi bu tarayıcıda hatırlanır
+  document.querySelectorAll('.checklist input').forEach(function (cb) {
+    try { cb.checked = localStorage.getItem('sb-' + cb.id) === '1'; } catch (e) {}
+    cb.addEventListener('change', function () {
+      try { localStorage.setItem('sb-' + cb.id, cb.checked ? '1' : '0'); } catch (e) {}
+    });
+  });
+})();
+</script>

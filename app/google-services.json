@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "869972340501",
+    "project_id": "sahabul-a12b7",
+    "storage_bucket": "sahabul-a12b7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:869972340501:android:09a9fc13f4be60753dc31c",
+        "android_client_info": {
+          "package_name": "com.halisaha.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyABbxDJuJD_ZJdar46wmXiN7uPb45vQmGM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

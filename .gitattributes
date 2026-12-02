@@ -1,0 +1,5 @@
+* text=auto
+# gradlew bir kabuk betiği: Mac/Linux'ta çalışması için satır sonları LF kalmalı
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary

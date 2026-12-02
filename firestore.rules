@@ -1,0 +1,64 @@
+rules_version = '2';
+
+// SahaBul Firestore Güvenlik Kuralları
+// Firebase Console > Firestore Database > Rules sekmesine yapıştırıp "Publish" deyin.
+// Rol tabanlı erişim kontrolü SUNUCU tarafında da uygulanır: arayüz atlatılsa bile
+// normal bir kullanıcı admin işlemi yapamaz.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // ---------- Kullanıcılar ----------
+    match /users/{uid} {
+      allow read: if isSelf(uid) || isAdmin();
+      // Kayıt olan kişi kendine admin rolü veremez
+      allow create: if isAdmin() || (isSelf(uid) && request.resource.data.role == 'user');
+      // Kullanıcı kendi profilini güncelleyebilir ama rolünü ve dondurulma durumunu değiştiremez
+      allow update: if isAdmin() || (isSelf(uid)
+                    && request.resource.data.role == resource.data.role
+                    && request.resource.data.frozen == resource.data.frozen);
+      allow delete: if isAdmin();
+
+      // Sepet (alt koleksiyon)
+      match /cart/{itemId} {
+        allow read, write: if isSelf(uid) || isAdmin();
+      }
+    }
+
+    // ---------- Sahalar (ürünler) ----------
+    match /pitches/{pitchId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // ---------- Siparişler (rezervasyon talepleri) ----------
+    match /orders/{orderId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isAdmin() || (signedIn()
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.status == 'PENDING');
+      // Kullanıcı yalnızca kendi siparişini İPTAL edebilir; onay/ret sadece admin
+      allow update: if isAdmin() || (signedIn()
+                    && resource.data.userId == request.auth.uid
+                    && resource.data.status == 'PENDING'
+                    && request.resource.data.status == 'CANCELLED');
+      allow delete: if isAdmin();
+    }
+
+    // ---------- Saat kilitleri (DOLU saatler) ----------
+    match /slots/{slotId} {
+      allow read: if signedIn();
+      // Sadece oluşturma: var olan bir kilidin üzerine yazmak "update" sayılır ve YASAKTIR.
+      // Böylece aynı saat ikinci kez satılamaz.
+      allow create: if signedIn() && (request.resource.data.userId == request.auth.uid || isAdmin());
+      allow update: if false;
+      allow delete: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+    }
+  }
+}

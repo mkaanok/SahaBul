@@ -1,0 +1,6 @@
+<resources>
+    <color name="ic_launcher_background">#1B5E20</color>
+    <style name="Theme.SahaBul" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ic_launcher_background</item>
+    </style>
+</resources>

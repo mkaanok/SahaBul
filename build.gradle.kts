@@ -1,0 +1,8 @@
+// Proje seviyesi build dosyası: sadece eklenti sürümlerini tanımlar.
+plugins {
+    id("com.android.application") version "8.13.0" apply false
+    id("org.jetbrains.kotlin.android") version "2.2.20" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.2.20" apply false
+    // google-services.json dosyasını okuyup Firebase ayarlarını uygulamaya gömer
+    id("com.google.gms.google-services") version "4.4.3" apply false
+}
